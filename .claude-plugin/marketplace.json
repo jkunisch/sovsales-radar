@@ -1,0 +1,16 @@
+{
+  "name": "sovsales-radar-marketplace",
+  "owner": {
+    "name": "Sovereign Sales Swarm",
+    "url": "https://sovereignsalesswarm.de"
+  },
+  "description": "Official remote MCP plugin marketplace for SovSales Radar (German public procurement & EU TED).",
+  "plugins": [
+    {
+      "name": "sovsales-radar",
+      "source": "./",
+      "description": "Read-only remote MCP server for German public tenders (/mcp/public zero-auth demo and /mcp OAuth 2.1 company radar).",
+      "version": "1.1.0"
+    }
+  ]
+}

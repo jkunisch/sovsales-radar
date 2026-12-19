@@ -1,0 +1,157 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SovSales Radar Public Tender Search (MCP JSON-RPC)",
+    "version": "1.1.0",
+    "description": "Public read-only access to up to 3 open German public procurement opportunities (EU TED and connected German portals) with verified submission deadlines (>=48h remaining) and official source URLs. No authentication required."
+  },
+  "servers": [
+    {
+      "url": "https://api.sovereignsalesswarm.de"
+    }
+  ],
+  "paths": {
+    "/mcp/public": {
+      "post": {
+        "operationId": "searchPublicTenders",
+        "summary": "Search up to 3 current open German public tenders (JSON-RPC 2.0)",
+        "description": "Calls the MCP tool search_public_tenders via Streamable HTTP JSON-RPC 2.0. Always send jsonrpc='2.0', id=1, method='tools/call', params.name='search_public_tenders', and filters inside params.arguments.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jsonrpc", "id", "method", "params"],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": ["2.0"],
+                    "default": "2.0"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "default": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": ["tools/call"],
+                    "default": "tools/call"
+                  },
+                  "params": {
+                    "type": "object",
+                    "required": ["name", "arguments"],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": ["search_public_tenders"],
+                        "default": "search_public_tenders"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "industry": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "description": "Trade, industry or category (e.g. 'Gebäudereinigung', 'Elektro', 'Dach', 'Tiefbau', 'IT-Sicherheit')."
+                          },
+                          "location": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "description": "German state, city, postal prefix, or region (strictly filtered)."
+                          },
+                          "keyword": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "Specific procurement subject or service (e.g. 'Unterhaltsreinigung', 'Firewall')."
+                          },
+                          "q": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "Optional free-text query combined with industry and keyword."
+                          },
+                          "bundesland": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "Optional German federal state (strictly filtered)."
+                          },
+                          "stadt": {
+                            "type": "string",
+                            "maxLength": 80,
+                            "description": "Optional German city (strictly filtered)."
+                          },
+                          "plz": {
+                            "type": "string",
+                            "maxLength": 10,
+                            "description": "Optional German postal code prefix (strictly filtered)."
+                          },
+                          "region": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "description": "Optional region or district (strictly filtered)."
+                          },
+                          "deadline_within_days": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 365,
+                            "description": "Only return tenders whose verified deadline is within N days."
+                          },
+                          "country": {
+                            "type": "string",
+                            "enum": ["DE", "ALL"],
+                            "default": "DE",
+                            "description": "Country scope: 'DE' (default) or 'ALL' (EU/international)."
+                          },
+                          "limit": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 3,
+                            "default": 3,
+                            "description": "Maximum number of results (1 to 3)."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response containing up to 3 open public tenders with verified deadlines and official source links.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": { "type": "string" },
+                    "id": { "type": "integer" },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "isError": { "type": "boolean" },
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string" },
+                              "text": { "type": "string" }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

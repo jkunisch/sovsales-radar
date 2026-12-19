@@ -1,0 +1,13 @@
+{
+  "name": "sovsales-radar",
+  "version": "1.1.0",
+  "description": "German public tender radar: free zero-auth check (/mcp/public) and OAuth company radar (/mcp).",
+  "mcpServers": {
+    "sovsales-radar-demo": {
+      "httpUrl": "https://api.sovereignsalesswarm.de/mcp/public"
+    },
+    "sovsales-radar": {
+      "httpUrl": "https://api.sovereignsalesswarm.de/mcp"
+    }
+  }
+}

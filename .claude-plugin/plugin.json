@@ -1,0 +1,23 @@
+{
+  "name": "sovsales-radar",
+  "displayName": "SovSales Radar",
+  "version": "1.1.0",
+  "description": "German public tender radar: search open German and EU TED public procurement opportunities without sign-in (/mcp/public) or connect your company radar profile via OAuth 2.1 (/mcp).",
+  "author": {
+    "name": "Sovereign Sales Swarm",
+    "url": "https://sovereignsalesswarm.de"
+  },
+  "homepage": "https://sovereignsalesswarm.de/verbinden/",
+  "repository": "https://github.com/jkunisch/sovsales-radar",
+  "license": "MIT",
+  "mcpServers": {
+    "sovsales-radar": {
+      "type": "http",
+      "url": "https://api.sovereignsalesswarm.de/mcp"
+    },
+    "sovsales-radar-public": {
+      "type": "http",
+      "url": "https://api.sovereignsalesswarm.de/mcp/public"
+    }
+  }
+}

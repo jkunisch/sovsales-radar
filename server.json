@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "de.sovereignsalesswarm/sovsales-radar",
+  "title": "SovSales Radar",
+  "description": "German public tender radar: free zero-auth check (/mcp/public) and OAuth company radar (/mcp).",
+  "version": "1.1.0",
+  "websiteUrl": "https://sovereignsalesswarm.de/connector-hilfe",
+  "icons": [
+    {
+      "src": "https://sovereignsalesswarm.de/connector-icons/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"],
+      "theme": "light"
+    },
+    {
+      "src": "https://sovereignsalesswarm.de/connector-icons/icon-dark.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.sovereignsalesswarm.de/mcp/public"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.sovereignsalesswarm.de/mcp"
+    }
+  ]
+}
