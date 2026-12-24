@@ -17,7 +17,7 @@
 - **Transport:** Streamable HTTP (zero local runtime or install required)
 - **Permissions:** Strictly **read-only** (no bid submission, delete, messaging, or billing actions)
 - **Setup & Docs (DE):** [sovereignsalesswarm.de/verbinden/](https://sovereignsalesswarm.de/verbinden/) · [Connector-Hilfe](https://sovereignsalesswarm.de/connector-hilfe)
-- **Pricing:** 3 public tender matches free without sign-in; full Radar **EUR 29.99/month** (cancel anytime); optional full lot review **EUR 99** per lot ([sovereignsalesswarm.de/#registrierung](https://sovereignsalesswarm.de/#registrierung)).
+- **Pricing:** 3 public tender matches free without sign-in; full Radar **EUR 29.99/month** (cancel anytime) ([sovereignsalesswarm.de/#registrierung](https://sovereignsalesswarm.de/#registrierung)).
 
 ---
 
@@ -97,4 +97,4 @@ Available anonymously at `POST https://api.sovereignsalesswarm.de/mcp/public` (J
 
 ## Kurzfassung (Deutsch)
 
-**SovSales Radar** bündelt öffentliche Ausschreibungen aus angebundenen deutschen Vergabeportalen und dem EU-Amtsblatt (TED) — inklusive Auftraggeber, geprüfter Angebotsfrist, Ort und direktem Link zu den Originalunterlagen. Über `/mcp/public` (`search_public_tenders`) lassen sich bis zu 3 aktuelle offene Ausschreibungen **ohne Anmeldung** direkt in Claude, ChatGPT, VS Code, Cursor, Gemini CLI oder Microsoft Copilot Studio abfragen; über `/mcp` (OAuth 2.1 PKCE) bindet ein Betrieb sein eigenes Radar-Profil an. 3 öffentliche Treffer gratis; voller Radar **29,99 € im Monat** (monatlich kündbar); optionale Vollprüfung **99 € je Los**.
+**SovSales Radar** bündelt öffentliche Ausschreibungen aus angebundenen deutschen Vergabeportalen und dem EU-Amtsblatt (TED) — inklusive Auftraggeber, geprüfter Angebotsfrist, Ort und direktem Link zu den Originalunterlagen. Über `/mcp/public` (`search_public_tenders`) lassen sich bis zu 3 aktuelle offene Ausschreibungen **ohne Anmeldung** direkt in Claude, ChatGPT, VS Code, Cursor, Gemini CLI oder Microsoft Copilot Studio abfragen; über `/mcp` (OAuth 2.1 PKCE) bindet ein Betrieb sein eigenes Radar-Profil an. 3 öffentliche Treffer gratis; voller Radar **29,99 € im Monat** (monatlich kündbar).
